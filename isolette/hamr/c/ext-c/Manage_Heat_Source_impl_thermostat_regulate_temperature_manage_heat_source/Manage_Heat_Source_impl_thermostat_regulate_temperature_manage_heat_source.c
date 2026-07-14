@@ -2,7 +2,7 @@
 #include <Manage_Heat_Source_impl_thermostat_regulate_temperature_manage_heat_source.h>
 #include <ext.h>
 
-// This file will not be overwritten so is safe to edit
+// This file will not be overwritten if HAMR codegen is rerun
 
 static char* component_id = "isolette_single_sensor_Instance_thermostat_regulate_temperature_manage_heat_source";
 

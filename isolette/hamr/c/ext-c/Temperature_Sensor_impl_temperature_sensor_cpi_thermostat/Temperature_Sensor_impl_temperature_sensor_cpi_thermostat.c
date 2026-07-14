@@ -2,7 +2,7 @@
 #include <Temperature_Sensor_impl_temperature_sensor_cpi_thermostat.h>
 #include <ext.h>
 
-// This file will not be overwritten so is safe to edit
+// This file will not be overwritten if HAMR codegen is rerun
 
 static char* component_id = "isolette_single_sensor_Instance_temperature_sensor_cpi_thermostat";
 

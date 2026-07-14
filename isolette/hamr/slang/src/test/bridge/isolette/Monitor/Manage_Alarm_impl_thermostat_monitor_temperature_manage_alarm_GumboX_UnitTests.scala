@@ -29,11 +29,40 @@ class Manage_Alarm_impl_thermostat_monitor_temperature_manage_alarm_GumboX_UnitT
           api_monitor_mode = api_monitor_mode.nextIsolette_Data_ModelMonitor_ModeType(),
           In_lastCmd = In_lastCmd.nextIsolette_Data_ModelOn_OffType()))
       }
-      override def In_lastCmd: RandomLib = freshRandomLib
-      override def api_lower_alarm_temp: RandomLib = freshRandomLib
-      override def api_upper_alarm_temp: RandomLib = freshRandomLib
-      override def api_current_tempWstatus: RandomLib = freshRandomLib
-      override def api_monitor_mode: RandomLib = freshRandomLib
+      // a fresh RandomLib is returned on each access unless a lib has been pinned
+      // via the corresponding update_ method
+      private var In_lastCmd_v: Option[RandomLib] = None()
+      private var api_lower_alarm_temp_v: Option[RandomLib] = None()
+      private var api_upper_alarm_temp_v: Option[RandomLib] = None()
+      private var api_current_tempWstatus_v: Option[RandomLib] = None()
+      private var api_monitor_mode_v: Option[RandomLib] = None()
+
+      override def In_lastCmd: RandomLib = In_lastCmd_v.getOrElse(freshRandomLib)
+      override def api_lower_alarm_temp: RandomLib = api_lower_alarm_temp_v.getOrElse(freshRandomLib)
+      override def api_upper_alarm_temp: RandomLib = api_upper_alarm_temp_v.getOrElse(freshRandomLib)
+      override def api_current_tempWstatus: RandomLib = api_current_tempWstatus_v.getOrElse(freshRandomLib)
+      override def api_monitor_mode: RandomLib = api_monitor_mode_v.getOrElse(freshRandomLib)
+
+      def update_In_lastCmd(v: RandomLib): Manage_Alarm_impl_thermostat_monitor_temperature_manage_alarm_Profile_PS_Trait = {
+        In_lastCmd_v = Some(v)
+        return this
+      }
+      def update_api_current_tempWstatus(v: RandomLib): Manage_Alarm_impl_thermostat_monitor_temperature_manage_alarm_Profile_PS_Trait = {
+        api_current_tempWstatus_v = Some(v)
+        return this
+      }
+      def update_api_lower_alarm_temp(v: RandomLib): Manage_Alarm_impl_thermostat_monitor_temperature_manage_alarm_Profile_PS_Trait = {
+        api_lower_alarm_temp_v = Some(v)
+        return this
+      }
+      def update_api_monitor_mode(v: RandomLib): Manage_Alarm_impl_thermostat_monitor_temperature_manage_alarm_Profile_PS_Trait = {
+        api_monitor_mode_v = Some(v)
+        return this
+      }
+      def update_api_upper_alarm_temp(v: RandomLib): Manage_Alarm_impl_thermostat_monitor_temperature_manage_alarm_Profile_PS_Trait = {
+        api_upper_alarm_temp_v = Some(v)
+        return this
+      }
     })
 
   val rightPartitionConfig = defaultComputewLConfig(verbose = verbose, failOnUnsatPreconditions = failOnUnsatPreconditions,
@@ -52,11 +81,40 @@ class Manage_Alarm_impl_thermostat_monitor_temperature_manage_alarm_GumboX_UnitT
           api_monitor_mode = api_monitor_mode.nextIsolette_Data_ModelMonitor_ModeType(),
           In_lastCmd = In_lastCmd.nextIsolette_Data_ModelOn_OffType()))
       }
-      override def In_lastCmd: RandomLib = freshRandomLib
-      override def api_lower_alarm_temp: RandomLib = freshRandomLib
-      override def api_upper_alarm_temp: RandomLib = freshRandomLib
-      override def api_current_tempWstatus: RandomLib = freshRandomLib
-      override def api_monitor_mode: RandomLib = freshRandomLib
+      // a fresh RandomLib is returned on each access unless a lib has been pinned
+      // via the corresponding update_ method
+      private var In_lastCmd_v: Option[RandomLib] = None()
+      private var api_lower_alarm_temp_v: Option[RandomLib] = None()
+      private var api_upper_alarm_temp_v: Option[RandomLib] = None()
+      private var api_current_tempWstatus_v: Option[RandomLib] = None()
+      private var api_monitor_mode_v: Option[RandomLib] = None()
+
+      override def In_lastCmd: RandomLib = In_lastCmd_v.getOrElse(freshRandomLib)
+      override def api_lower_alarm_temp: RandomLib = api_lower_alarm_temp_v.getOrElse(freshRandomLib)
+      override def api_upper_alarm_temp: RandomLib = api_upper_alarm_temp_v.getOrElse(freshRandomLib)
+      override def api_current_tempWstatus: RandomLib = api_current_tempWstatus_v.getOrElse(freshRandomLib)
+      override def api_monitor_mode: RandomLib = api_monitor_mode_v.getOrElse(freshRandomLib)
+
+      def update_In_lastCmd(v: RandomLib): Manage_Alarm_impl_thermostat_monitor_temperature_manage_alarm_Profile_PS_Trait = {
+        In_lastCmd_v = Some(v)
+        return this
+      }
+      def update_api_current_tempWstatus(v: RandomLib): Manage_Alarm_impl_thermostat_monitor_temperature_manage_alarm_Profile_PS_Trait = {
+        api_current_tempWstatus_v = Some(v)
+        return this
+      }
+      def update_api_lower_alarm_temp(v: RandomLib): Manage_Alarm_impl_thermostat_monitor_temperature_manage_alarm_Profile_PS_Trait = {
+        api_lower_alarm_temp_v = Some(v)
+        return this
+      }
+      def update_api_monitor_mode(v: RandomLib): Manage_Alarm_impl_thermostat_monitor_temperature_manage_alarm_Profile_PS_Trait = {
+        api_monitor_mode_v = Some(v)
+        return this
+      }
+      def update_api_upper_alarm_temp(v: RandomLib): Manage_Alarm_impl_thermostat_monitor_temperature_manage_alarm_Profile_PS_Trait = {
+        api_upper_alarm_temp_v = Some(v)
+        return this
+      }
     })
 
   def configs: MSZ[UnitTestConfigurationBatch] = {

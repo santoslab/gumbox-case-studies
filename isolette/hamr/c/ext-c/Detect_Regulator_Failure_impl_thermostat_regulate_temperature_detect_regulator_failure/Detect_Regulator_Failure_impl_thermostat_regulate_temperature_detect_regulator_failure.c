@@ -2,7 +2,7 @@
 #include <Detect_Regulator_Failure_impl_thermostat_regulate_temperature_detect_regulator_failure.h>
 #include <ext.h>
 
-// This file will not be overwritten so is safe to edit
+// This file will not be overwritten if HAMR codegen is rerun
 
 static char* component_id = "isolette_single_sensor_Instance_thermostat_regulate_temperature_detect_regulator_failure";
 

@@ -46,8 +46,10 @@ object Manage_Monitor_Interface_impl_thermostat_monitor_temperature_manage_monit
       api_lower_alarm_temp: Isolette_Data_Model.Temp_impl,
       api_monitor_status: Isolette_Data_Model.Status.Type,
       api_upper_alarm_temp: Isolette_Data_Model.Temp_impl): B =
-    (// IEP-Guar: Initialize Entrypoint contract for manage_monitor_interface
-     initialize_IEP_Guar(lastCmd, api_interface_failure, api_lower_alarm_temp, api_monitor_status, api_upper_alarm_temp))
+    {
+      // IEP-Guar: Initialize Entrypoint contract for manage_monitor_interface
+      initialize_IEP_Guar(lastCmd, api_interface_failure, api_lower_alarm_temp, api_monitor_status, api_upper_alarm_temp)
+    }
 
   /** IEP-Post: Initialize Entrypoint Post-Condition via container
     *
@@ -71,7 +73,7 @@ object Manage_Monitor_Interface_impl_thermostat_monitor_temperature_manage_monit
   @strictpure def compute_case_REQ_MMI_1(
       api_monitor_mode: Isolette_Data_Model.Monitor_Mode.Type,
       api_monitor_status: Isolette_Data_Model.Status.Type): B =
-    (api_monitor_mode == Isolette_Data_Model.Monitor_Mode.Init_Monitor_Mode) -->:
+    (api_monitor_mode == Isolette_Data_Model.Monitor_Mode.Init_Monitor_Mode) ___>:
       (api_monitor_status == Isolette_Data_Model.Status.Init_Status)
 
   /** guarantee REQ_MMI_2
@@ -84,7 +86,7 @@ object Manage_Monitor_Interface_impl_thermostat_monitor_temperature_manage_monit
   @strictpure def compute_case_REQ_MMI_2(
       api_monitor_mode: Isolette_Data_Model.Monitor_Mode.Type,
       api_monitor_status: Isolette_Data_Model.Status.Type): B =
-    (api_monitor_mode == Isolette_Data_Model.Monitor_Mode.Normal_Monitor_Mode) -->:
+    (api_monitor_mode == Isolette_Data_Model.Monitor_Mode.Normal_Monitor_Mode) ___>:
       (api_monitor_status == Isolette_Data_Model.Status.On_Status)
 
   /** guarantee REQ_MMI_3
@@ -99,7 +101,7 @@ object Manage_Monitor_Interface_impl_thermostat_monitor_temperature_manage_monit
   @strictpure def compute_case_REQ_MMI_3(
       api_monitor_mode: Isolette_Data_Model.Monitor_Mode.Type,
       api_monitor_status: Isolette_Data_Model.Status.Type): B =
-    (api_monitor_mode == Isolette_Data_Model.Monitor_Mode.Failed_Monitor_Mode) -->:
+    (api_monitor_mode == Isolette_Data_Model.Monitor_Mode.Failed_Monitor_Mode) ___>:
       (api_monitor_status == Isolette_Data_Model.Status.Failed_Status)
 
   /** guarantee REQ_MMI_4
@@ -116,7 +118,7 @@ object Manage_Monitor_Interface_impl_thermostat_monitor_temperature_manage_monit
       api_upper_alarm_tempWstatus: Isolette_Data_Model.TempWstatus_impl,
       api_interface_failure: Isolette_Data_Model.Failure_Flag_impl): B =
     (api_lower_alarm_tempWstatus.status == Isolette_Data_Model.ValueStatus.Invalid |
-       api_upper_alarm_tempWstatus.status == Isolette_Data_Model.ValueStatus.Invalid) -->:
+      api_upper_alarm_tempWstatus.status == Isolette_Data_Model.ValueStatus.Invalid) ___>:
       (api_interface_failure.value)
 
   /** guarantee REQ_MMI_5
@@ -133,7 +135,7 @@ object Manage_Monitor_Interface_impl_thermostat_monitor_temperature_manage_monit
       api_upper_alarm_tempWstatus: Isolette_Data_Model.TempWstatus_impl,
       api_interface_failure: Isolette_Data_Model.Failure_Flag_impl): B =
     (api_lower_alarm_tempWstatus.status == Isolette_Data_Model.ValueStatus.Valid &
-       api_upper_alarm_tempWstatus.status == Isolette_Data_Model.ValueStatus.Valid) -->:
+      api_upper_alarm_tempWstatus.status == Isolette_Data_Model.ValueStatus.Valid) ___>:
       (!(api_interface_failure.value))
 
   /** guarantee REQ_MMI_6
@@ -152,10 +154,10 @@ object Manage_Monitor_Interface_impl_thermostat_monitor_temperature_manage_monit
       api_interface_failure: Isolette_Data_Model.Failure_Flag_impl,
       api_lower_alarm_temp: Isolette_Data_Model.Temp_impl,
       api_upper_alarm_temp: Isolette_Data_Model.Temp_impl): B =
-    (T) -->:
-      (!(api_interface_failure.value) -->:
-         (api_lower_alarm_temp.value == api_lower_alarm_tempWstatus.value &
-           api_upper_alarm_temp.value == api_upper_alarm_tempWstatus.value))
+    (T) ___>:
+      (!(api_interface_failure.value) ___>:
+         api_lower_alarm_temp.value == api_lower_alarm_tempWstatus.value &
+           api_upper_alarm_temp.value == api_upper_alarm_tempWstatus.value)
 
   /** guarantee REQ_MMI_7
     *   If the Monitor Interface Failure is True,
@@ -165,8 +167,8 @@ object Manage_Monitor_Interface_impl_thermostat_monitor_temperature_manage_monit
     */
   @strictpure def compute_case_REQ_MMI_7(
       api_interface_failure: Isolette_Data_Model.Failure_Flag_impl): B =
-    (T) -->:
-      (api_interface_failure.value -->: T)
+    (T) ___>:
+      (api_interface_failure.value ___>: T)
 
   /** CEP-T-Case: Top-Level case contracts for manage_monitor_interface's compute entrypoint
     *
@@ -186,13 +188,17 @@ object Manage_Monitor_Interface_impl_thermostat_monitor_temperature_manage_monit
       api_lower_alarm_temp: Isolette_Data_Model.Temp_impl,
       api_monitor_status: Isolette_Data_Model.Status.Type,
       api_upper_alarm_temp: Isolette_Data_Model.Temp_impl): B =
-    compute_case_REQ_MMI_1(api_monitor_mode, api_monitor_status) &
-    compute_case_REQ_MMI_2(api_monitor_mode, api_monitor_status) &
-    compute_case_REQ_MMI_3(api_monitor_mode, api_monitor_status) &
-    compute_case_REQ_MMI_4(api_lower_alarm_tempWstatus, api_upper_alarm_tempWstatus, api_interface_failure) &
-    compute_case_REQ_MMI_5(api_lower_alarm_tempWstatus, api_upper_alarm_tempWstatus, api_interface_failure) &
-    compute_case_REQ_MMI_6(api_lower_alarm_tempWstatus, api_upper_alarm_tempWstatus, api_interface_failure, api_lower_alarm_temp, api_upper_alarm_temp) &
-    compute_case_REQ_MMI_7(api_interface_failure)
+    {
+      val r0 = compute_case_REQ_MMI_1(api_monitor_mode, api_monitor_status)
+      val r1 = compute_case_REQ_MMI_2(api_monitor_mode, api_monitor_status)
+      val r2 = compute_case_REQ_MMI_3(api_monitor_mode, api_monitor_status)
+      val r3 = compute_case_REQ_MMI_4(api_lower_alarm_tempWstatus, api_upper_alarm_tempWstatus, api_interface_failure)
+      val r4 = compute_case_REQ_MMI_5(api_lower_alarm_tempWstatus, api_upper_alarm_tempWstatus, api_interface_failure)
+      val r5 = compute_case_REQ_MMI_6(api_lower_alarm_tempWstatus, api_upper_alarm_tempWstatus, api_interface_failure, api_lower_alarm_temp, api_upper_alarm_temp)
+      val r6 = compute_case_REQ_MMI_7(api_interface_failure)
+
+      r0 & r1 & r2 & r3 & r4 & r5 & r6
+    }
 
   /** CEP-Post: Compute Entrypoint Post-Condition for manage_monitor_interface
     *
@@ -218,8 +224,10 @@ object Manage_Monitor_Interface_impl_thermostat_monitor_temperature_manage_monit
       api_lower_alarm_temp: Isolette_Data_Model.Temp_impl,
       api_monitor_status: Isolette_Data_Model.Status.Type,
       api_upper_alarm_temp: Isolette_Data_Model.Temp_impl): B =
-    (// CEP-T-Case: case clauses of manage_monitor_interface's compute entrypoint
-     compute_CEP_T_Case (api_lower_alarm_tempWstatus, api_monitor_mode, api_upper_alarm_tempWstatus, api_interface_failure, api_lower_alarm_temp, api_monitor_status, api_upper_alarm_temp))
+    {
+      // CEP-T-Case: case clauses of manage_monitor_interface's compute entrypoint
+      compute_CEP_T_Case (api_lower_alarm_tempWstatus, api_monitor_mode, api_upper_alarm_tempWstatus, api_interface_failure, api_lower_alarm_temp, api_monitor_status, api_upper_alarm_temp)
+    }
 
   /** CEP-Post: Compute Entrypoint Post-Condition for manage_monitor_interface via containers
     *

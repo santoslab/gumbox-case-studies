@@ -2,7 +2,7 @@
 #include <Manage_Alarm_impl_thermostat_monitor_temperature_manage_alarm.h>
 #include <ext.h>
 
-// This file will not be overwritten so is safe to edit
+// This file will not be overwritten if HAMR codegen is rerun
 
 static char* component_id = "isolette_single_sensor_Instance_thermostat_monitor_temperature_manage_alarm";
 

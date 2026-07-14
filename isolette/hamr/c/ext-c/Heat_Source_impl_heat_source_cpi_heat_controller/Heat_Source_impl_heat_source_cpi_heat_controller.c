@@ -2,7 +2,7 @@
 #include <Heat_Source_impl_heat_source_cpi_heat_controller.h>
 #include <ext.h>
 
-// This file will not be overwritten so is safe to edit
+// This file will not be overwritten if HAMR codegen is rerun
 
 static char* component_id = "isolette_single_sensor_Instance_heat_source_cpi_heat_controller";
 

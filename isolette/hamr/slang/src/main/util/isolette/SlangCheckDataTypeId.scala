@@ -8,27 +8,25 @@ import org.sireum.Random.Gen64
 /*
 GENERATED FROM
 
-Heat.scala
-
-Interface_Interaction.scala
-
-PhysicalTemp_impl.scala
-
 ValueStatus.scala
-
-TempWstatus_impl.scala
-
-On_Off.scala
-
-Status.scala
-
-Temp_impl.scala
 
 Regulator_Mode.scala
 
-Failure_Flag_impl.scala
+Status.scala
+
+On_Off.scala
 
 Monitor_Mode.scala
+
+Heat.scala
+
+Temp_impl.scala
+
+PhysicalTemp_impl.scala
+
+TempWstatus_impl.scala
+
+Failure_Flag_impl.scala
 
 Base_Types.scala
 
@@ -80,7 +78,6 @@ Aux_Types.scala
    "Isolette_Data_ModelTemp_impl_Payload_Id"
    "Isolette_Data_ModelValueStatus_Payload_Id"
    "Isolette_EnvironmentHeat_Payload_Id"
-   "Isolette_EnvironmentInterface_Interaction_Payload_Id"
    "MonitorManage_Alarm_impl_thermostat_monitor_temperature_manage_alarm_PostState_Container_P_Id"
    "MonitorManage_Alarm_impl_thermostat_monitor_temperature_manage_alarm_PostState_Container_PS_Id"
    "MonitorManage_Alarm_impl_thermostat_monitor_temperature_manage_alarm_PreState_Container_P_Id"
