@@ -16,7 +16,7 @@ object TempSensorPeriodic_p_tcproc_tempSensor_GumboX {
 
   // I_Guar-Guard: Integration constraint on tempSensor's outgoing data port currentTemp
   @strictpure def I_Guar_Guard_currentTemp(currentTemp: Option[TempSensor.Temperature_i]): B =
-    currentTemp.nonEmpty -->: I_Guar_currentTemp(currentTemp.get)
+    currentTemp.nonEmpty ___>: I_Guar_currentTemp(currentTemp.get)
 
   /** Initialize Entrypoint Contract
     *
@@ -41,14 +41,18 @@ object TempSensorPeriodic_p_tcproc_tempSensor_GumboX {
     */
   @strictpure def inititialize_IEP_Post (
       api_currentTemp: TempSensor.Temperature_i): B =
-    (// D-Inv-Guard: Datatype invariants for the types associated with tempSensor's state variables and outgoing ports
-     TempSensor.Temperature_i.D_Inv_Temperature_i(api_currentTemp) & 
+    {
+      // D-Inv-Guard: Datatype invariants for the types associated with tempSensor's state variables and outgoing ports
+      val r0 = TempSensor.Temperature_i.D_Inv_Temperature_i(api_currentTemp)
 
-     // I-Guar-Guard: Integration constraints for tempSensor's outgoing ports"
-     I_Guar_currentTemp(api_currentTemp) & 
+      // I-Guar-Guard: Integration constraints for tempSensor's outgoing ports
+      val r1 = I_Guar_currentTemp(api_currentTemp)
 
-     // IEP-Guar: Initialize Entrypoint contract for tempSensor
-     initialize_IEP_Guar(api_currentTemp))
+      // IEP-Guar: Initialize Entrypoint contract for tempSensor
+      val r2 = initialize_IEP_Guar(api_currentTemp)
+
+      r0 & r1 & r2
+    }
 
   /** IEP-Post: Initialize Entrypoint Post-Condition via container
     *
@@ -64,11 +68,15 @@ object TempSensorPeriodic_p_tcproc_tempSensor_GumboX {
     */
   @strictpure def compute_CEP_Post (
       api_currentTemp: TempSensor.Temperature_i): B =
-    (// D-Inv-Guard: Datatype invariants for the types associated with tempSensor's state variables and outgoing ports
-     TempSensor.Temperature_i.D_Inv_Temperature_i(api_currentTemp) & 
+    {
+      // D-Inv-Guard: Datatype invariants for the types associated with tempSensor's state variables and outgoing ports
+      val r0 = TempSensor.Temperature_i.D_Inv_Temperature_i(api_currentTemp)
 
-     // I-Guar-Guard: Integration constraints for tempSensor's outgoing ports
-     I_Guar_currentTemp(api_currentTemp))
+      // I-Guar-Guard: Integration constraints for tempSensor's outgoing ports
+      val r1 = I_Guar_currentTemp(api_currentTemp)
+
+      r0 & r1
+    }
 
   /** CEP-Post: Compute Entrypoint Post-Condition for tempSensor via containers
     *
